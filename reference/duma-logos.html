@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Duma — logo concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --paper: #f2ece3; --ink: #17130f; --ink-2: #241f1a; --muted: #6b6359; --orange: #e4a23a; --line: #e4dccf; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1440px; background: var(--paper); color: var(--ink); font-family: "Hanken Grotesk", sans-serif; -webkit-font-smoothing: antialiased; padding: 72px 80px 90px; }
+svg { display: block; }
+.head { display: flex; justify-content: space-between; align-items: end; }
+.head h1 { font-size: 56px; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+.head p { max-width: 30em; font-size: 17px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
+.c { border-radius: 32px; background: #fff; overflow: hidden; }
+.c__dark { position: relative; height: 330px; margin: 10px 10px 0; border-radius: 24px; background: var(--ink); display: grid; place-items: center; }
+.c__dark .big { width: 132px; height: 132px; }
+.c__dark .tag { position: absolute; left: 22px; top: 20px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--ink-2); color: #fff; font-size: 17px; font-weight: 700; }
+.lock-d { position: absolute; left: 22px; bottom: 22px; display: flex; align-items: center; gap: 10px; color: #fff; font-size: 26px; font-weight: 800; letter-spacing: -.05em; }
+.lock-d svg { width: 34px; height: 34px; }
+.c__row { display: flex; align-items: center; justify-content: space-between; margin: 10px 10px 0; padding: 26px; border-radius: 24px; background: var(--paper); }
+.lock { display: flex; align-items: center; gap: 12px; font-size: 36px; font-weight: 800; letter-spacing: -.05em; }
+.lock svg { width: 46px; height: 46px; }
+.icons { display: flex; align-items: end; gap: 14px; }
+.app { width: 64px; height: 64px; border-radius: 17px; background: var(--orange); display: grid; place-items: center; }
+.app svg { width: 42px; height: 42px; }
+.fav { display: grid; place-items: center; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.fav32 { width: 40px; height: 40px; } .fav32 svg { width: 26px; height: 26px; }
+.fav16 { width: 26px; height: 26px; border-radius: 6px; } .fav16 svg { width: 17px; height: 17px; }
+.c__txt { padding: 24px 30px 30px; }
+.c__txt h3 { display: flex; justify-content: space-between; font-size: 24px; font-weight: 700; letter-spacing: -.035em; }
+.c__txt h3 span { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--muted); align-self: center; }
+.c__txt p { margin-top: 8px; font-size: 15.5px; color: var(--muted); max-width: 36em; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>Duma logo concepts.</h1>
+    <p>Four marks for a private safari company. Each one is shown on dark, as a lockup on paper, as an app icon and at favicon sizes.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+
+<script>
+// Each mark is a function of (main colour, accent colour) returning SVG inner markup on a 48x48 grid.
+// cheetah coat: a loose, uneven cluster of solid spots, one of them the accent
+const SPOTS = [[13, 12, 6.2, 5, 20], [29, 9, 4.6, 3.8, -15], [40, 19, 5.4, 4.4, 60], [10, 28, 4.6, 3.8, 75], [24, 24, 6.8, 5.8, 10, 1], [37, 34, 6, 4.8, -30], [20, 39, 5, 4, 35]];
+const spots = (m, a) => SPOTS.map(([x, y, rx, ry, rot, acc]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${x} ${y})" fill="${acc ? a : m}"/>`).join('');
+const marks = {
+  A: (m, a) => `<path d="M8 30a16 16 0 0 1 32 0z" fill="${a}"/>
+     ${[6, 13.2, 20.4, 27.6, 34.8, 42].map((x) => `<circle cx="${x}" cy="36.5" r="2.2" fill="${m}"/>`).join('')}`,
+  B: (m, a) => `<circle cx="20" cy="28.5" r="10" fill="none" stroke="${m}" stroke-width="6"/>
+     <path d="M33 8v30.5" stroke="${m}" stroke-width="6" stroke-linecap="round"/>
+     <circle cx="20" cy="28.5" r="3.6" fill="${a}"/>`,
+  C: (m, a) => spots(m, a),
+  D: (m, a) => `<circle cx="31" cy="17" r="9" fill="${a}"/>
+     <path d="M4.5 17.5c5-4 13-5.5 19.5-5.5s14.5 1.5 19.5 5.5c-4.5 3-11 4-19.5 4s-15-1-19.5-4z" fill="${m}"/>
+     <path d="M24 21v19M24 31l-6-9.5M24 28l5.5-6.5" fill="none" stroke="${m}" stroke-width="3.4" stroke-linecap="round"/>
+     <path d="M11 40.5h26" stroke="${m}" stroke-width="3.4" stroke-linecap="round"/>`,
+};
+const info = [
+  ['A', 'Horizon', 'A sun setting on the route line', 'An ochre sun sinking onto a dotted horizon, the same dotted route that runs through the whole site. Warm, calm and instantly "safari" without an animal in sight.'],
+  ['B', 'Journey d', 'A lowercase d with a stop inside', 'A round, heavy d with an ochre stop at the centre of its bowl, like a pin on a map. Close to the wordmark, holds up as a letter at 16px, and quietly says "we take you there".'],
+  ['C', 'Coat', 'A handful of cheetah spots', 'Duma means cheetah, so the mark is a loose cluster of solid spots from its coat, one of them ochre. Abstract and ownable, and it doubles as a pattern for luggage tags, tents and vehicles.'],
+  ['D', 'Acacia', 'A flat-topped tree against the sun', 'The classic silhouette of the savanna: a flat acacia crown and its forked trunk, with the sun behind it. The most literal of the four and the easiest to read at a glance.'],
+];
+const grid = document.getElementById('grid');
+const svg = (inner, cls = '') => `<svg viewBox="0 0 48 48" class="${cls}">${inner}</svg>`;
+info.forEach(([k, name, sub, txt]) => {
+  const f = marks[k];
+  grid.insertAdjacentHTML('beforeend', `
+  <div class="c">
+    <div class="c__dark">
+      <span class="tag">${k}</span>
+      ${svg(f('#fff', '#e4a23a'), 'big')}
+      <div class="lock-d">${svg(f('#fff', '#e4a23a'))}duma</div>
+    </div>
+    <div class="c__row">
+      <div class="lock">${svg(f('#17130f', '#e4a23a'))}duma</div>
+      <div class="icons">
+        <span class="app">${svg(f('#17130f', '#fff'))}</span>
+        <span class="fav fav32">${svg(f('#17130f', '#e4a23a'))}</span>
+        <span class="fav fav16">${svg(f('#17130f', '#e4a23a'))}</span>
+      </div>
+    </div>
+    <div class="c__txt"><h3>${name}<span>${sub}</span></h3><p>${txt}</p></div>
+  </div>`);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duma — Private safaris in East and Southern Africa</title>
+  <meta name="description" content="Duma plans private safaris in Kenya, Tanzania, Botswana, Namibia, Zambia and Zanzibar. Small camps, your own guide, and one travel designer from the first call to the flight home.">
+  <meta name="theme-color" content="#f6f4ef">
+
+  <!-- Placeholder domain: replace https://duma.example.com/ in the 4 absolute URLs below once the site is live -->
+  <link rel="canonical" href="https://duma.example.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Duma">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://duma.example.com/">
+  <meta property="og:title" content="Duma — The wild, without the crowds.">
+  <meta property="og:description" content="Private safaris in East and Southern Africa: small camps, your own guide, and one person who plans it all.">
+  <meta property="og:image" content="https://duma.example.com/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Duma cover: a large serif masthead over an elephant silhouetted at dusk.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Duma — The wild, without the crowds.">
+  <meta name="twitter:description" content="Private safaris in East and Southern Africa: small camps, your own guide, and one person who plans it all.">
+  <meta name="twitter:image" content="https://duma.example.com/assets/og-image.jpg">
+  <meta name="twitter:image:alt" content="The Duma cover: a large serif masthead over an elephant silhouetted at dusk.">
+
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/photos/cover-sm.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" href="assets/photos/cover.webp" as="image" type="image/webp" imagesrcset="assets/photos/cover-md.webp 1200w, assets/photos/cover.webp 1800w" imagesizes="100vw" media="(min-width: 768px)" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    /* Hide the cover copy only until the intro plays; never longer than 2.5s if a script fails. */
+    (function (d) {
+      var c = d.documentElement.classList; c.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { c.add('anim-pending'); setTimeout(function () { c.remove('anim-pending'); }, 2500); }
+    })(document);
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <!-- Duma mark (concept D, "Acacia"): a flat-topped acacia against a rust sun. The tree uses currentColor. -->
+  <symbol id="logo-mark" viewBox="0 0 48 48"><circle cx="31" cy="17" r="9" fill="#c4532a"/><path d="M4.5 17.5c5-4 13-5.5 19.5-5.5s14.5 1.5 19.5 5.5c-4.5 3-11 4-19.5 4s-15-1-19.5-4z" fill="currentColor"/><path d="M24 21v19M24 31l-6-9.5M24 28l5.5-6.5M11 40.5h26" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+</svg>
+
+<header class="header" data-header>
+  <div class="header__bar wrap">
+    <nav class="header__nav" aria-label="Main">
+      <a href="#journeys">Journeys</a>
+      <a href="#when">When to go</a>
+      <a href="#amara">Your designer</a>
+      <a href="#letters">Letters</a>
+    </nav>
+    <a class="logo" href="#top" aria-label="Duma, back to top">
+      <svg class="logo__mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span class="logo__word">duma</span>
+    </a>
+    <div class="header__right">
+      <a class="header__link" href="#write">Write to Amara</a>
+      <button class="btn btn--paper btn--sm" type="button" data-dialog="plan">Plan a safari</button>
+      <button class="burger" type="button" data-menu-toggle aria-controls="site-menu" aria-expanded="false" aria-label="Open menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="site-menu" role="dialog" aria-label="Menu" tabindex="-1" data-bp="1023" inert>
+  <nav class="menu__nav" aria-label="Menu">
+    <a href="#feature" style="--i:0">The Mara, after the herds</a>
+    <a href="#olare" style="--i:1">Twelve hours at Olare</a>
+    <a href="#when" style="--i:2">When to go</a>
+    <a href="#journeys" style="--i:3">Journeys</a>
+    <a href="#amara" style="--i:4">In conversation</a>
+    <a href="#write" style="--i:5">Write to Amara</a>
+  </nav>
+  <div class="menu__foot">
+    <button class="btn btn--rust" type="button" data-dialog="plan">Plan a safari</button>
+  </div>
+</div>
+
+<main id="main">
+  <!-- Cover -->
+  <section class="cover" id="top" aria-labelledby="cover-title">
+    <picture class="cover__bg">
+      <source media="(max-width: 767px)" srcset="assets/photos/cover-sm.webp" width="720" height="1152">
+      <img src="assets/photos/cover.webp" srcset="assets/photos/cover-md.webp 1200w, assets/photos/cover.webp 1800w" sizes="100vw" width="1800" height="1200" alt="An elephant silhouetted against a dusk sky over the savanna." fetchpriority="high" data-intro-zoom>
+    </picture>
+    <div class="cover__in wrap">
+      <p class="masthead" aria-hidden="true" data-intro="1">duma</p>
+      <p class="dateline" data-intro="2"><span>Private safaris in East &amp; Southern Africa</span><span class="dateline__mid">The long dry season, <span data-season-year>2027</span></span><span>Since 2008</span></p>
+      <div class="cover__foot">
+        <div class="cover__copy" data-intro="3">
+          <h1 id="cover-title">The wild, without the crowds.</h1>
+          <p>Small camps, your own guide, and one person who plans it all. This season's stories from the Mara, the Serengeti and the coast.</p>
+        </div>
+        <ol class="lines" aria-label="In this issue" data-intro="4">
+          <li><a href="#feature"><b>01</b><span><strong>The Mara, after the herds</strong>Five vehicles at a sighting, not fifty</span></a></li>
+          <li><a href="#olare"><b>02</b><span><strong>Twelve hours at Olare</strong>A day in a camp of eight tents</span></a></li>
+          <li><a href="#when"><b>03</b><span><strong>Where to be, month by month</strong>Our calendar for the year</span></a></li>
+          <li><a href="#amara"><b>04</b><span><strong>In conversation</strong>Amara Wanjiru, travel designer</span></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Standfirst -->
+  <section class="stand wrap" aria-label="From the editor">
+    <p class="stand__by" data-rise><strong>Amara Wanjiru</strong>Travel designer, Nairobi<br>31 seasons in the Mara</p>
+    <p class="stand__text" data-rise>We've spent eighteen years finding the camps with eight tents instead of eighty, the guides who'll wait an hour for a leopard, and the rivers where you'll be the only ones watching. This issue is where we'd send you.</p>
+  </section>
+
+  <!-- Feature -->
+  <article class="feature wrap" id="feature" aria-labelledby="feature-title">
+    <figure class="feature__fig" data-rise>
+      <div class="ph feature__big" data-zoom><img src="assets/photos/feature.webp" width="900" height="1205" loading="lazy" decoding="async" alt="Wildebeest wading through a shallow river in the Masai Mara."></div>
+      <figcaption class="cap"><strong>Talek river, 06:40.</strong> The last of the herd crosses before the camp has finished its coffee.</figcaption>
+    </figure>
+    <div class="feature__txt">
+      <div data-rise-children>
+        <h2 id="feature-title" class="h-feature">The Mara, after the herds have gone.</h2>
+        <p class="dek">Everyone comes for the crossings. We'd send you a week later, to a private conservancy where the lions are the same and the traffic isn't.</p>
+        <p class="meta"><span><strong>01</strong> Feature</span><span>Masai Mara, Kenya</span><span>4 min read</span></p>
+      </div>
+      <div class="cols" data-rise>
+        <p>At Olare, conservancy rules allow five vehicles at a sighting. In the main reserve on a July morning, there can be fifty. That single number is most of the reason our guests come home talking about the animals and not the queue.</p>
+        <p>The camps here are small, owner-run and set back from the river. Daniel, who guides most of our Mara trips, grew up an hour north and knows which pride is where by the sound the impala make before breakfast.</p>
+        <p>Go in late October and the grass is shorter, the cats are easier to find, and the price drops by a third.</p>
+      </div>
+      <blockquote class="pull" data-rise><p>"We waited an hour for one leopard. Nobody else came."</p><footer>Helen and Mark, Edinburgh, October</footer></blockquote>
+      <div class="feature__inset" data-rise-children>
+        <figure><div class="ph" data-zoom><img src="assets/photos/feature-leopard.webp" width="800" height="700" loading="lazy" decoding="async" alt="A leopard asleep along a thick branch."></div><figcaption class="cap"><strong>Day two.</strong> In the fig by the lugga.</figcaption></figure>
+        <figure><div class="ph" data-zoom><img src="assets/photos/feature-lions.webp" width="800" height="700" loading="lazy" decoding="async" alt="Three lionesses resting in long grass."></div><figcaption class="cap"><strong>Day three.</strong> The Enkoyonai pride.</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <!-- Photo essay -->
+  <section class="essay wrap" id="olare" aria-labelledby="olare-title">
+    <div class="sec-head" data-rise-children>
+      <h2 id="olare-title" class="h-sec">Twelve hours at Olare.</h2>
+      <p class="sec-head__p">A camp of eight tents on the edge of the reserve. No timetable to keep; this is simply how most days go.</p>
+    </div>
+    <div class="essay__grid">
+      <figure class="shot e1" data-rise><div class="ph" data-zoom><img src="assets/photos/essay-drive.webp" width="1400" height="1000" loading="lazy" decoding="async" alt="An open safari vehicle on a grassy track under a big sky."></div><figcaption class="cap"><span class="t">06:00</span><span><strong>Out before the heat.</strong> Your own vehicle, out as long as you like.</span></figcaption></figure>
+      <figure class="shot e2" data-rise><div class="ph" data-zoom><img src="assets/photos/essay-walk.webp" width="900" height="1000" loading="lazy" decoding="async" alt="Two guides scanning the bush through binoculars beside an acacia."></div><figcaption class="cap"><span class="t">16:00</span><span><strong>On foot with Lemayian.</strong> Tracks, plants and the small things.</span></figcaption></figure>
+      <figure class="shot e3" data-rise><div class="ph" data-zoom><img src="assets/photos/essay-dinner.webp" width="800" height="1200" loading="lazy" decoding="async" alt="A long wooden table set with candles under canvas."></div><figcaption class="cap"><span class="t">20:00</span><span><strong>Dinner under canvas.</strong> Lanterns, and hyenas in the dark.</span></figcaption></figure>
+      <figure class="shot e4" data-rise><div class="ph" data-zoom><img src="assets/photos/essay-sundowner.webp" width="1500" height="833" loading="lazy" decoding="async" alt="An elephant silhouetted against an orange sunset by the water."></div><figcaption class="cap"><span class="t">18:30</span><span><strong>Sundowners on the ridge.</strong> Gin, ice, and the plain going gold.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Calendar -->
+  <section class="cal" id="when" aria-labelledby="when-title">
+    <div class="wrap">
+      <div class="sec-head" data-rise-children>
+        <h2 id="when-title" class="h-sec">Where to be, month by month.</h2>
+        <p class="sec-head__p">Every month is somebody's best month. Pick yours and we'll show you where we'd go.</p>
+      </div>
+      <div class="months" role="group" aria-label="Month" data-months data-scroll-region data-rise></div>
+      <div class="spread" data-picks aria-live="polite">
+        <article class="pick"><div class="ph"><img src="assets/photos/dest-mara.webp" width="900" height="900" loading="lazy" decoding="async" alt="A safari vehicle among wildebeest on the golden Mara plains."></div><h3>Masai Mara</h3><p>The river crossings, and the herds spread to the horizon.</p><p class="pick__row"><strong>Kenya</strong><span>From £5,400</span><span>At its best</span></p></article>
+        <article class="pick"><div class="ph"><img src="assets/photos/dest-okavango.webp" width="900" height="900" loading="lazy" decoding="async" alt="An elephant by a waterhole at sunset."></div><h3>Okavango &amp; Chobe</h3><p>The flood is up and the elephants crowd the Chobe.</p><p class="pick__row"><strong>Botswana</strong><span>From £7,200</span><span>At its best</span></p></article>
+        <article class="pick"><div class="ph"><img src="assets/photos/dest-namib.webp" width="900" height="900" loading="lazy" decoding="async" alt="A towering red dune under a blue sky."></div><h3>Namib</h3><p>Cool mornings for the dunes and the clearest skies of the year.</p><p class="pick__row"><strong>Namibia</strong><span>From £4,800</span><span>At its best</span></p></article>
+      </div>
+      <p class="cal__note"><span data-cal-note>In July, 4 of our 6 destinations are at their best.</span><a class="more more--light" href="#write">Plan around a month<svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+    </div>
+  </section>
+
+  <!-- Itineraries -->
+  <section class="its wrap" id="journeys" aria-labelledby="journeys-title">
+    <div class="sec-head" data-rise-children>
+      <h2 id="journeys-title" class="h-sec">Three ways to spend a fortnight.</h2>
+      <p class="sec-head__p">Start from one and we'll reshape it around you, or start from nothing and tell us what you'd love to see.</p>
+    </div>
+    <div class="its__cols" data-rise-children>
+      <article class="it">
+        <p class="it__n" aria-hidden="true">i</p>
+        <h3>The Great Migration</h3>
+        <p class="it__route">Nairobi, Masai Mara, Serengeti · 9 nights</p>
+        <div class="ph"><img src="assets/photos/it-migration.webp" width="900" height="600" loading="lazy" decoding="async" alt="A hot air balloon drifting low over the Serengeti."></div>
+        <ol class="it__nights"><li><strong>Night 1</strong><span>Nairobi, giraffes at the fence</span></li><li><strong>Nights 2–5</strong><span>Olare, Mara conservancy</span></li><li><strong>Nights 6–9</strong><span>Lamai, the northern crossings</span></li></ol>
+        <div class="it__price"><p><small>From, per person</small><b>£6,850</b></p><button class="more" type="button" data-dialog="it-migration">Read it<span class="sr-only">: The Great Migration</span><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
+      </article>
+      <article class="it">
+        <p class="it__n" aria-hidden="true">ii</p>
+        <h3>Delta &amp; Falls</h3>
+        <p class="it__route">Maun, Okavango, Chobe, Victoria Falls · 10 nights</p>
+        <div class="ph"><img src="assets/photos/it-delta.webp" width="900" height="600" loading="lazy" decoding="async" alt="Guests photographing elephants from an open safari vehicle."></div>
+        <ol class="it__nights"><li><strong>Nights 1–4</strong><span>Okavango, mokoro at dawn</span></li><li><strong>Nights 5–7</strong><span>The Chobe river by boat</span></li><li><strong>Nights 8–10</strong><span>Victoria Falls</span></li></ol>
+        <div class="it__price"><p><small>From, per person</small><b>£7,900</b></p><button class="more" type="button" data-dialog="it-delta">Read it<span class="sr-only">: Delta and Falls</span><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
+      </article>
+      <article class="it">
+        <p class="it__n" aria-hidden="true">iii</p>
+        <h3>Bush &amp; Beach</h3>
+        <p class="it__route">Arusha, Serengeti, Zanzibar · 12 nights</p>
+        <div class="ph"><img src="assets/photos/it-beach.webp" width="900" height="600" loading="lazy" decoding="async" alt="Clear turquoise water lapping a white sandbank."></div>
+        <ol class="it__nights"><li><strong>Nights 1–7</strong><span>Two Serengeti camps, on foot</span></li><li><strong>Nights 8–12</strong><span>Matemwe, a dhow at sunset</span></li><li><strong>Day 13</strong><span>Home, via Doha</span></li></ol>
+        <div class="it__price"><p><small>From, per person</small><b>£8,400</b></p><button class="more" type="button" data-dialog="it-beach">Read it<span class="sr-only">: Bush and Beach</span><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Interview -->
+  <section class="qa wrap" id="amara" aria-labelledby="amara-title">
+    <figure class="qa__fig" data-rise><div class="ph" data-zoom><img src="assets/photos/amara.webp" width="900" height="1300" loading="lazy" decoding="async" alt="Amara Wanjiru, smiling, in a dark top against green bush."></div><figcaption class="cap"><strong>Amara Wanjiru,</strong> photographed near Naivasha.</figcaption></figure>
+    <div class="qa__txt">
+      <div data-rise-children>
+        <h2 id="amara-title" class="h-sec">In conversation with Amara Wanjiru.</h2>
+        <p class="qa__intro">Thirty-one seasons in the Mara, and the person who'll plan your trip from the first call to the flight home.</p>
+      </div>
+      <dl class="qa__list" data-rise-children>
+        <div><dt>What's the first thing you ask a new guest?</dt><dd>What they'd rather skip. Everyone knows they want lions. Far fewer people know they'd hate a 5am start every single day.</dd></div>
+        <div><dt>How do you choose a camp?</dt><dd>I sleep in it first. If I wouldn't go back with my own family, it doesn't go on our list.</dd></div>
+        <div><dt>And when something goes wrong?</dt><dd>Our Nairobi office is awake all night. If the river crossing comes early, we move the plans to meet it.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Letters -->
+  <section class="letters" id="letters" aria-labelledby="letters-title">
+    <div class="wrap">
+      <h2 id="letters-title" class="h-sec" data-rise>Letters.</h2>
+      <div class="letters__grid" data-rise-children>
+        <figure class="lt"><blockquote><p>"A leopard on the first morning, a river crossing on the third. The camp knew our names before we landed."</p></blockquote><figcaption><img src="assets/photos/letter-helen.webp" width="160" height="160" alt="" loading="lazy"><span><strong>Helen &amp; Mark</strong>Edinburgh · The Great Migration</span></figcaption></figure>
+        <figure class="lt"><blockquote><p>"Our fortieth anniversary. Dinner in the delta under more stars than I knew existed. We're already planning the next one."</p></blockquote><figcaption><img src="assets/photos/letter-rosa.webp" width="160" height="160" alt="" loading="lazy"><span><strong>Rosa &amp; Luis</strong>Madrid · Delta &amp; Falls</span></figcaption></figure>
+        <figure class="lt"><blockquote><p>"Amara thought of things we didn't know we needed, down to a slower first morning after the long flight."</p></blockquote><figcaption><img src="assets/photos/letter-okafor.webp" width="160" height="160" alt="" loading="lazy"><span><strong>Grace &amp; Tom</strong>Leeds · Bush &amp; Beach</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Write back -->
+  <section class="write wrap" id="write" aria-labelledby="write-title">
+    <div class="write__side" data-rise-children>
+      <h2 id="write-title" class="h-sec">Write back.</h2>
+      <p>Fill in the blanks and Amara will call within a day, with ideas and not a sales pitch.</p>
+      <p class="write__small">The price is a guide for a trip like yours, with camps, guide, park fees, bush flights and drinks included.</p>
+    </div>
+    <form class="letter" data-letter novalidate aria-labelledby="write-title" data-rise>
+      <div class="letter__form" data-letter-form>
+        <p class="letter__salute">Dear Amara,</p>
+        <p class="letter__body">We're
+          <span class="blank"><select name="party" aria-label="How many of you" data-party><option value="1">just me</option><option value="2" selected>two of us</option><option value="3">three of us</option><option value="4">four of us</option><option value="5">five of us</option><option value="6">six of us</option></select><svg aria-hidden="true"><use href="#i-chev"/></svg></span>,
+          hoping to travel in
+          <span class="blank"><select name="month" aria-label="When" data-month-select></select><svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+          for about
+          <span class="blank"><select name="nights" aria-label="How long" data-nights><option value="7">seven nights</option><option value="10">ten nights</option><option value="12" selected>twelve nights</option><option value="14">fourteen nights</option></select><svg aria-hidden="true"><use href="#i-chev"/></svg></span>.
+          We'd love to see
+          <span class="blank"><select name="where" aria-label="Where" data-where><option value="700" selected>the Mara and the coast</option><option value="650">the Serengeti</option><option value="790">the Okavango and the Falls</option><option value="560">the Namib</option><option value="680">wherever you'd go</option></select><svg aria-hidden="true"><use href="#i-chev"/></svg></span>.
+          You can reach me at
+          <span class="blank blank--text"><input name="email" type="email" autocomplete="email" placeholder="your email" aria-label="Your email" required></span>.
+        </p>
+        <p class="letter__body">Yours, <span class="blank blank--text"><input name="name" autocomplete="name" placeholder="your name" aria-label="Your name" required maxlength="60"></span></p>
+        <div class="letter__send">
+          <p class="est"><small>A trip like this, per person</small><b data-est>£8,400</b><span data-est-total>£16,800 for two</span></p>
+          <button class="btn btn--rust" type="submit">Send the letter<svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </div>
+        <p class="letter__msg" data-letter-msg aria-live="polite"></p>
+      </div>
+      <div class="letter__done" data-letter-done hidden>
+        <p class="letter__salute" data-done-title>Thank you.</p>
+        <p class="letter__reply" data-done-body></p>
+        <button class="btn btn--line" type="button" data-letter-reset>Write another letter</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__about">
+        <a class="logo logo--light" href="#top" aria-label="Duma, back to top"><svg class="logo__mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-mark"/></svg><span class="logo__word">duma</span></a>
+        <p>Private safaris in East and Southern Africa since 2008. Duma is a concept brand made for this page.</p>
+      </div>
+      <nav class="footer__col" aria-label="Read"><h2>Read</h2><ul><li><a href="#feature">The Mara, after the herds</a></li><li><a href="#olare">Twelve hours at Olare</a></li><li><a href="#when">When to go</a></li><li><a href="#amara">In conversation</a></li></ul></nav>
+      <nav class="footer__col" aria-label="Plan"><h2>Plan</h2><ul><li><a href="#journeys">Journeys</a></li><li><a href="#write">Write to Amara</a></li><li><button type="button" data-dialog="protection">Financial protection</button></li></ul></nav>
+      <form class="notes" data-newsletter data-thanks="Done. On a live site the next letter from the bush would reach your inbox. Nothing was sent." aria-labelledby="notes-title">
+        <h2 id="notes-title">Field notes</h2>
+        <p>One letter a month from the bush.</p>
+        <div class="notes__row">
+          <label class="sr-only" for="notes-email">Email address</label>
+          <input id="notes-email" type="email" name="email" autocomplete="email" placeholder="you@email.com" required>
+          <button class="notes__btn" type="submit">Subscribe</button>
+        </div>
+        <p class="notes__msg" data-newsletter-msg aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="footer__legal">
+      <p>© <span data-current-year>2026</span> Duma Safaris. A design concept: no trips, prices or bookings are real.</p>
+      <ul><li><button type="button" data-dialog="privacy">Privacy</button></li><li><button type="button" data-dialog="terms">Terms</button></li></ul>
+    </div>
+  </div>
+  <p class="footer__word" aria-hidden="true" data-fit><span data-word></span></p>
+</footer>
+
+<dialog class="dialog" id="site-dialog" aria-labelledby="dlg-title">
+  <button class="dialog__close" type="button" data-dialog-close aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  <p class="dialog__eyebrow" data-dialog-eyebrow hidden></p>
+  <h2 id="dlg-title" data-dialog-title></h2>
+  <p class="dialog__body" data-dialog-body></p>
+  <form class="dialog__form" data-dialog-form hidden>
+    <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Travellers<select name="travellers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 or more</option></select></label>
+    <button class="btn btn--rust" type="submit">Ask Amara</button>
+    <small>This is a concept site: nothing is sent and your details are cleared when you close this window.</small>
+  </form>
+  <div class="dialog__success" data-dialog-success hidden>
+    <p data-dialog-summary></p>
+    <button class="btn btn--ink" type="button" data-dialog-close>Done</button>
+  </div>
+</dialog>
+
+<script>
+  window.SITE = {
+    summary: function (d) { return d.name + ', your note about ' + d.subject + ' is ready for Amara. This is a demo, so nothing was sent.'; },
+    dialogs: {
+      plan: { title: 'Plan a safari with Amara', subject: 'a safari', body: 'Leave your name and email and Amara will call within one working day, with ideas rather than a sales pitch. Or write her a letter at the bottom of the page.', form: true },
+      'it-migration': { title: 'The Great Migration, 9 nights', subject: 'the Great Migration', body: 'Night 1 at a six-room house in Nairobi with giraffes at the fence. Nights 2 to 5 at Olare, an eight-tent camp in a private Mara conservancy, with a dawn balloon flight. Nights 6 to 9 at Lamai in the northern Serengeti for the river crossings. Your own guide and vehicle throughout. From £6,850 per person.', form: true },
+      'it-delta': { title: 'Delta & Falls, 10 nights', subject: 'Delta and Falls', body: 'Fly from Maun into the Okavango for four nights of mokoro and walking, then three nights on the Chobe river for the elephants by boat, and three at Victoria Falls with a helicopter flight over the gorge. From £7,900 per person.', form: true },
+      'it-beach': { title: 'Bush & Beach, 12 nights', subject: 'Bush and Beach', body: 'Seven nights between two Serengeti camps, including a walking safari, then a light aircraft to Zanzibar for five nights at Matemwe with a dhow sunset and a morning in Stone Town. From £8,400 per person.', form: true },
+      protection: { title: 'Financial protection', body: 'On a live site, every trip with flights would be ATOL protected and every other trip covered by a trust account. Duma is a concept brand.' },
+      privacy: { title: 'Privacy', body: 'This page uses no analytics or tracking cookies. Anything you type stays in your browser and is cleared when you leave.' },
+      terms: { title: 'Terms', body: 'This is a concept landing page for a fictional safari company. No trips are sold.' }
+    }
+  };
+</script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/site-core.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

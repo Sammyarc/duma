@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Duma — design reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Duma — design reference for Day 15 (luxury travel & safari).
+   SYSTEM
+   - Colour: warm sand paper, white cards, ink. One accent: ochre. Flat only.
+   - Type: Hanken Grotesk. Headings one colour, big and tight. No eyebrows, no italics.
+   - Component: the journey card (.jc) — label row, title, route line, detail row. Every interface shot uses it.
+   - Motif: the route line — dotted path between stops, last stop filled ochre.
+   - Rhythm: full-bleed landscape (hero) / sand / full-bleed landscape (a day in the bush) / sand / full-bleed landscape (talk to us). */
+:root {
+  --sand: #f2ece3; --white: #fff; --ink: #17130f; --ink-2: #241f1a; --muted: #6b6359; --line: #e4dccf;
+  --ochre: #e4a23a; --ochre-ink: #8a5a10; --ochre-tint: #f8e7c8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1440px; background: var(--sand); color: var(--ink); font-family: "Hanken Grotesk", sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+svg { width: 1em; height: 1em; flex: none; }
+ul { list-style: none; }
+.wrap { width: 1280px; margin: 0 auto; }
+.h2 { font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+.h2 span { display: block; }
+.lede { font-size: 18px; color: var(--muted); }
+.sec { padding-top: 130px; }
+.sec__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 60px; }
+.sec__head .lede { max-width: 26em; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 26px; border-radius: 999px; font-size: 16px; font-weight: 700; white-space: nowrap; }
+.btn--ochre { background: var(--ochre); color: var(--ink); }
+.btn--ink { background: var(--ink); color: #fff; }
+.btn--ghost { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6); color: #fff; }
+.btn--line { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn .ic { display: grid; place-items: center; width: 36px; height: 36px; margin-right: -16px; border-radius: 50%; background: var(--ink); color: var(--ochre); }
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--sand); font-size: 13px; font-weight: 700; }
+.pill--ochre { background: var(--ochre-tint); color: var(--ochre-ink); }
+
+/* the journey card */
+.jc { background: #fff; color: var(--ink); border-radius: 24px; padding: 20px 22px; box-shadow: 0 30px 60px -28px rgba(23,19,15,.4), 0 0 0 1px rgba(23,19,15,.04); }
+.jc__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.jc__title { margin-top: 8px; font-size: 22px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+.jc__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.jc__row b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); line-height: 1.1; }
+/* route line motif */
+.route { position: relative; display: flex; justify-content: space-between; margin-top: 16px; }
+.route::before { content: ""; position: absolute; left: 6px; right: 6px; top: 6px; border-top: 2px dotted #c9bda9; }
+.route li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.route li:first-child { align-items: flex-start; }
+.route li:last-child { align-items: flex-end; color: var(--ink); }
+.route li i { width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2.5px var(--ink); }
+.route li:last-child i { background: var(--ochre); box-shadow: none; }
+
+/* full-bleed block */
+.full { position: relative; margin: 0 14px; overflow: hidden; border-radius: 40px; color: #fff; }
+.full > img { position: absolute; inset: 0; }
+.full::after { content: ""; position: absolute; inset: 0; background: rgba(23,19,15,.32); }
+.full > * { position: relative; z-index: 1; }
+
+/* nav */
+.nav { display: flex; align-items: center; justify-content: space-between; height: 96px; }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 27px; font-weight: 800; letter-spacing: -.05em; }
+.logo svg { width: 38px; height: 38px; }
+.nav ul { display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(23,19,15,.42); }
+.nav ul li { padding: 10px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+.nav ul li:first-child { background: #fff; color: var(--ink); }
+.nav__r { display: flex; align-items: center; gap: 22px; font-size: 15px; font-weight: 600; }
+.nav__r .btn { height: 46px; font-size: 15px; }
+
+/* hero */
+.hero { height: 880px; margin-top: 14px; }
+.hero > img { object-position: 50% 60%; transform: scale(1.34); transform-origin: 0% 68%; }
+.hero__in { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+.hero__body { display: grid; grid-template-columns: 1fr 380px; align-items: end; gap: 60px; padding-bottom: 64px; }
+.hero h1 { font-size: 96px; font-weight: 800; line-height: .92; letter-spacing: -.055em; }
+.hero h1 span { display: block; }
+.hero .lede { margin-top: 26px; max-width: 30em; color: rgba(255,255,255,.88); font-size: 19px; }
+.hero__cta { display: flex; gap: 12px; margin-top: 34px; }
+.hero__cards { display: grid; gap: 12px; }
+.sight { display: flex; align-items: center; gap: 14px; padding: 12px 18px 12px 12px; }
+.sight .ph { width: 64px; height: 64px; border-radius: 16px; overflow: hidden; flex: none; }
+.sight b { display: block; font-size: 15px; }
+.sight span { font-size: 13px; color: var(--muted); }
+.sight .live { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--ochre-ink); }
+.sight .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--ochre); }
+
+/* intro strip */
+.intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: end; padding-top: 110px; }
+.intro p.big { font-size: 40px; font-weight: 700; line-height: 1.15; letter-spacing: -.035em; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.stats div { padding: 22px 24px; border-radius: 24px; background: #fff; }
+.stats b { display: block; font-size: 44px; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+.stats span { display: block; margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+
+/* destinations */
+.filters { display: flex; gap: 8px; }
+.filters span { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--line); font-size: 14.5px; font-weight: 700; }
+.filters span.on { background: var(--ink); color: #fff; box-shadow: none; }
+.dest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.d { position: relative; height: 520px; overflow: hidden; border-radius: 32px; }
+.d .tag { position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; background: rgba(23,19,15,.55); color: #fff; font-size: 13px; font-weight: 700; }
+.d .jc { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 18px 20px; box-shadow: none; }
+.d .jc__title { margin-top: 0; font-size: 24px; }
+.d .jc p { font-size: 14px; color: var(--muted); }
+.d .jc__row { margin-top: 12px; padding-top: 12px; }
+.d .jc__row b { font-size: 19px; }
+
+/* a day in the bush */
+.day { height: 860px; margin-top: 130px; }
+.day > img { object-position: 50% 50%; }
+.day__in { display: grid; grid-template-columns: 1fr 470px; gap: 60px; align-items: center; height: 100%; }
+.day__in > div:first-child { align-self: end; padding-bottom: 80px; }
+.day::after { background: rgba(23,19,15,.42); }
+.day .h2 { font-size: 72px; }
+.day .lede { margin-top: 22px; max-width: 26em; color: rgba(255,255,255,.88); }
+.day .jc { padding: 26px 26px 18px; }
+.steps { margin-top: 6px; }
+.steps li { display: grid; grid-template-columns: 58px 22px 1fr; gap: 10px; padding: 12px 0; }
+.steps li .t { font-size: 14px; font-weight: 700; color: var(--muted); padding-top: 2px; }
+.steps li .r { position: relative; display: flex; justify-content: center; }
+.steps li .r::after { content: ""; position: absolute; top: 22px; bottom: -14px; border-left: 2px dotted #c9bda9; }
+.steps li:last-child .r::after { display: none; }
+.steps li .r i { width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; box-shadow: inset 0 0 0 2.5px var(--ink); background: #fff; }
+.steps li.on .r i { background: var(--ochre); box-shadow: none; }
+.steps li b { display: block; font-size: 17px; letter-spacing: -.02em; }
+.steps li span { font-size: 14px; color: var(--muted); }
+.steps li.on { margin: 0 -12px; padding: 12px; border-radius: 16px; background: var(--sand); }
+
+/* journeys */
+.journeys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.j { overflow: hidden; border-radius: 32px; background: #fff; }
+.j .ph { position: relative; height: 280px; margin: 10px 10px 0; overflow: hidden; border-radius: 24px; }
+.j .ph .pill { position: absolute; left: 14px; top: 14px; background: #fff; }
+.j__b { padding: 22px 26px 26px; }
+.j__b h3 { font-size: 26px; font-weight: 800; letter-spacing: -.035em; }
+.j__b > p { margin-top: 4px; font-size: 15px; color: var(--muted); }
+.j__inc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.j .jc__row { margin-top: 20px; }
+.j .btn { height: 46px; font-size: 14.5px; }
+
+/* when to go */
+.when { margin-top: 16px; padding: 30px; border-radius: 32px; background: #fff; }
+.when__top { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+.when__top h3 { font-size: 26px; font-weight: 800; letter-spacing: -.035em; }
+.when__top p { font-size: 15px; color: var(--muted); }
+.months { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--sand); }
+.months span { display: grid; place-items: center; width: 50px; height: 40px; border-radius: 999px; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+.months span.on { background: var(--ink); color: #fff; }
+.season { margin-top: 22px; }
+.season .r { display: grid; grid-template-columns: 240px repeat(12, 1fr) 150px; align-items: center; gap: 6px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.season .r b { font-weight: 700; }
+.season .r b small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+.season .r i { justify-self: center; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2px #d8cebf; }
+.season .r i.g { background: var(--ink); box-shadow: none; }
+.season .r i.ok { box-shadow: inset 0 0 0 2.5px var(--ink); }
+.season .r i.now { outline: 3px solid var(--ochre); outline-offset: 3px; }
+.season .r .v { justify-self: end; }
+.season .head { font-size: 12.5px; font-weight: 700; color: var(--muted); border-top: 0; padding-top: 0; }
+.season .head span { justify-self: center; }
+.season .head span.now { color: var(--ink); }
+.legend { display: flex; gap: 22px; margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+.legend span { display: flex; align-items: center; gap: 8px; }
+.legend i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2px #d8cebf; }
+.legend i.g { background: var(--ink); box-shadow: none; }
+.legend i.ok { box-shadow: inset 0 0 0 2.5px var(--ink); }
+
+/* details bento */
+.bento { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 300px; gap: 16px; margin-top: 48px; }
+.bx { position: relative; overflow: hidden; border-radius: 32px; }
+.bx .cap { position: absolute; left: 14px; bottom: 14px; max-width: calc(100% - 28px); padding: 16px 20px; border-radius: 20px; background: #fff; }
+.bx .cap b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.025em; }
+.bx .cap span { font-size: 14px; color: var(--muted); }
+.b1 { grid-column: span 7; grid-row: span 2; }
+.b2 { grid-column: span 5; }
+.b3 { grid-column: span 5; }
+.b4 { grid-column: span 4; background: var(--ink); color: #fff; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; }
+.b4 b { font-size: 64px; font-weight: 800; letter-spacing: -.05em; line-height: 1; color: var(--ochre); }
+.b4 p { font-size: 17px; font-weight: 600; }
+.b4 small { display: block; margin-top: 6px; font-size: 14px; color: #b9b0a4; font-weight: 400; }
+.b5 { grid-column: span 4; }
+.b6 { grid-column: span 4; background: var(--ochre); padding: 30px; display: flex; flex-direction: column; justify-content: space-between; }
+.b6 h3 { font-size: 26px; font-weight: 800; letter-spacing: -.035em; line-height: 1.1; }
+.b6 ul { display: grid; gap: 8px; font-size: 15px; font-weight: 600; }
+.b6 li { display: flex; align-items: center; gap: 10px; }
+.b6 li svg { width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: var(--ink); color: var(--ochre); }
+
+/* reviews */
+.reviews { display: grid; grid-template-columns: 360px 1fr 1fr; gap: 16px; margin-top: 48px; }
+.score { display: flex; flex-direction: column; padding: 32px; border-radius: 32px; background: var(--ink); color: #fff; }
+.score b { font-size: 104px; font-weight: 800; line-height: .9; letter-spacing: -.06em; }
+.score .stars { display: flex; gap: 3px; margin-top: 14px; color: var(--ochre); font-size: 20px; }
+.score p { margin-top: auto; font-size: 18px; font-weight: 600; }
+.score small { display: block; margin-top: 6px; font-size: 13.5px; color: #b9b0a4; font-weight: 500; }
+.rev { overflow: hidden; border-radius: 32px; background: #fff; }
+.rev .ph { height: 260px; margin: 10px 10px 0; overflow: hidden; border-radius: 24px; }
+.rev blockquote { padding: 24px 28px 0; font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: -.015em; }
+.rev cite { display: flex; justify-content: space-between; align-items: center; padding: 16px 28px 26px; font-style: normal; font-size: 14px; color: var(--muted); }
+.rev cite b { color: var(--ink); }
+
+/* faq */
+.faq { display: grid; grid-template-columns: 1fr 1.3fr; gap: 80px; }
+.faq .lede { margin-top: 22px; }
+.qa { padding: 22px 0; border-top: 1px solid var(--line); }
+.qa:last-child { border-bottom: 1px solid var(--line); }
+.qa h4 { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+.qa h4 i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; font-style: normal; flex: none; }
+.qa.open h4 i { background: var(--ink); color: #fff; }
+.qa p { margin-top: 10px; max-width: 34em; color: var(--muted); }
+
+/* talk to us */
+.talk { height: 820px; margin-top: 130px; }
+.talk > img { object-position: 50% 40%; }
+.talk__in { display: grid; grid-template-columns: 1fr 460px; gap: 60px; align-items: center; height: 100%; }
+.talk h2 { font-size: 88px; font-weight: 800; line-height: .95; letter-spacing: -.055em; }
+.talk h2 span { display: block; }
+.talk .lede { margin-top: 22px; max-width: 26em; color: rgba(255,255,255,.9); }
+.designer { display: flex; align-items: center; gap: 14px; margin-top: 34px; padding: 12px 22px 12px 12px; border-radius: 999px; background: rgba(23,19,15,.5); width: max-content; }
+.designer .av { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; }
+.designer b { display: block; font-size: 16px; }
+.designer span { font-size: 14px; color: rgba(255,255,255,.8); }
+.form { padding: 28px; }
+.form h3 { font-size: 24px; font-weight: 800; letter-spacing: -.03em; }
+.form p { margin-top: 4px; font-size: 14.5px; color: var(--muted); }
+.form .f { display: grid; gap: 10px; margin-top: 18px; }
+.form .f > div:not(.two), .form .two > div { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-radius: 14px; background: var(--sand); font-size: 15px; color: #8a8175; }
+.form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form .btn { width: 100%; justify-content: center; margin-top: 14px; }
+.form small { display: block; margin-top: 10px; font-size: 12.5px; color: var(--muted); text-align: center; }
+
+/* footer */
+.foot { margin-top: 14px; padding-top: 80px; background: var(--ink); color: #fff; border-radius: 40px 40px 0 0; overflow: hidden; margin-inline: 14px; }
+.foot__grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr) 1.4fr; gap: 40px; }
+.foot p { margin-top: 16px; max-width: 22em; font-size: 14.5px; color: #b9b0a4; }
+.foot h4 { font-size: 14px; font-weight: 700; color: #b9b0a4; }
+.foot ul { display: grid; gap: 12px; margin-top: 18px; font-size: 15px; }
+.news { margin-top: 18px; display: flex; padding: 6px; border-radius: 999px; background: var(--ink-2); }
+.news span { flex: 1; padding: 0 16px; align-self: center; font-size: 15px; color: #8f867a; }
+.news b { padding: 13px 22px; border-radius: 999px; background: var(--ochre); color: var(--ink); font-size: 14.5px; }
+.legal { display: flex; justify-content: space-between; margin-top: 60px; padding-top: 22px; border-top: 1px solid #332c25; font-size: 13.5px; color: #8f867a; }
+.word { display: flex; justify-content: center; margin-top: 16px; line-height: .74; color: var(--ochre); }
+.word span { display: inline-block; margin-bottom: -.26em; font-size: 520px; font-weight: 800; letter-spacing: -.06em; padding-right: .06em; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <!-- placeholder mark: a sun over a horizon -->
+  <symbol id="mark" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#e4a23a"/><path d="M11 25a9 9 0 0 1 18 0z" fill="#17130f"/><path d="M8 29h24" stroke="#17130f" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24" fill="currentColor"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+</svg>
+
+<!-- HERO -->
+<section class="full hero">
+  <img src="https://images.pexels.com/photos/127909/pexels-photo-127909.jpeg?auto=compress&cs=tinysrgb&w=2400" alt="">
+  <div class="wrap hero__in">
+    <header class="nav">
+      <div class="logo"><svg><use href="#mark"/></svg>duma</div>
+      <ul><li>Destinations</li><li>Journeys</li><li>When to go</li><li>Camps</li><li>About</li></ul>
+      <div class="nav__r"><span class="btn btn--ochre">Plan my safari</span></div>
+    </header>
+    <div class="hero__body">
+      <div>
+        <h1>The wild, <span>without the crowds.</span></h1>
+        <p class="lede">Private safaris in East and Southern Africa, planned by people who've slept in every camp we book. Small camps, your own guide and vehicle, and nothing you didn't ask for.</p>
+        <div class="hero__cta"><span class="btn btn--ochre">Plan my safari <span class="ic"><svg><use href="#arrow"/></svg></span></span><span class="btn btn--ghost">See journeys</span></div>
+      </div>
+      <div class="hero__cards">
+        <div class="jc sight">
+          <span class="ph"><img src="https://images.pexels.com/photos/12004888/pexels-photo-12004888.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop" alt=""></span>
+          <div><b>Lions at the Talek river</b><span>Mara camp, this morning</span></div>
+          <span class="live"><i></i>06:12</span>
+        </div>
+        <div class="jc">
+          <div class="jc__top"><span>Kenya &amp; Tanzania · 9 nights</span><span class="pill pill--ochre">July</span></div>
+          <div class="jc__title">The Great Migration</div>
+          <ul class="route"><li><i></i>Nairobi</li><li><i></i>Masai Mara</li><li><i></i>Serengeti</li></ul>
+          <div class="jc__row"><div>From, per person<b>£6,850</b></div><div style="text-align:right">Next departure<b>14 Jul</b></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="wrap intro">
+  <p class="big">Eighteen years, forty-two camps and one rule: we only send you somewhere we'd go back to ourselves.</p>
+  <div class="stats">
+    <div><b>42</b><span>small camps, most under 10 tents</span></div>
+    <div><b>9</b><span>countries, from the Mara to the Namib</span></div>
+    <div><b>1</b><span>travel designer from first call to flight home</span></div>
+    <div><b>10%</b><span>of every trip goes to the land and the people on it</span></div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="wrap sec">
+  <div class="sec__head">
+    <h2 class="h2">Where we'll <span>take you.</span></h2>
+    <div class="filters"><span class="on">All</span><span>East Africa</span><span>Southern Africa</span><span>Islands</span></div>
+  </div>
+  <div class="dest">
+    <div class="d"><img src="https://images.pexels.com/photos/12339600/pexels-photo-12339600.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""><span class="tag">Kenya</span>
+      <div class="jc"><div class="jc__title">Masai Mara</div><p>The migration, big cats and open plains.</p><div class="jc__row"><div>Best<b>Jul – Oct</b></div><div style="text-align:right">From<b>£5,400</b></div></div></div></div>
+    <div class="d"><img src="https://images.pexels.com/photos/28838082/pexels-photo-28838082.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" style="object-position:30% 50%"><span class="tag">Tanzania</span>
+      <div class="jc"><div class="jc__title">Serengeti</div><p>Endless grass, leopards in the sausage trees.</p><div class="jc__row"><div>Best<b>Jan – Mar</b></div><div style="text-align:right">From<b>£5,900</b></div></div></div></div>
+    <div class="d"><img src="https://images.pexels.com/photos/1054655/pexels-photo-1054655.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""><span class="tag">Botswana</span>
+      <div class="jc"><div class="jc__title">Okavango &amp; Chobe</div><p>Elephants by the hundred, mokoro at dawn.</p><div class="jc__row"><div>Best<b>Jun – Oct</b></div><div style="text-align:right">From<b>£7,200</b></div></div></div></div>
+    <div class="d"><img src="https://images.pexels.com/photos/34175035/pexels-photo-34175035.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""><span class="tag">Namibia</span>
+      <div class="jc"><div class="jc__title">Namib &amp; Sossusvlei</div><p>Red dunes, dead trees, the clearest skies.</p><div class="jc__row"><div>Best<b>May – Oct</b></div><div style="text-align:right">From<b>£4,800</b></div></div></div></div>
+    <div class="d"><img src="https://images.pexels.com/photos/30172599/pexels-photo-30172599.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""><span class="tag">Zambia</span>
+      <div class="jc"><div class="jc__title">Victoria Falls</div><p>The smoke that thunders, by helicopter or raft.</p><div class="jc__row"><div>Best<b>Feb – May</b></div><div style="text-align:right">From<b>£2,900</b></div></div></div></div>
+    <div class="d"><img src="https://images.pexels.com/photos/4860995/pexels-photo-4860995.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""><span class="tag">Islands</span>
+      <div class="jc"><div class="jc__title">Zanzibar</div><p>Dhows, spice markets and a week of doing nothing.</p><div class="jc__row"><div>Best<b>Jun – Feb</b></div><div style="text-align:right">From<b>£2,600</b></div></div></div></div>
+  </div>
+</section>
+
+<!-- A DAY IN THE BUSH -->
+<section class="full day">
+  <img src="https://images.pexels.com/photos/4577163/pexels-photo-4577163.jpeg?auto=compress&cs=tinysrgb&w=2400" alt="">
+  <div class="wrap day__in">
+    <div>
+      <h2 class="h2">A day in <span>the bush.</span></h2>
+      <p class="lede">No timetable you have to keep. This is how most days go at our Mara camp, and you can change any of it over coffee.</p>
+    </div>
+    <div class="jc">
+      <div class="jc__top"><span>Day 4 · Masai Mara</span><span class="pill pill--ochre">Your guide: Daniel</span></div>
+      <ol class="steps">
+        <li><span class="t">05:30</span><span class="r"><i></i></span><div><b>Coffee at the fire</b><span>Rusks, porridge, the first light</span></div></li>
+        <li class="on"><span class="t">06:00</span><span class="r"><i></i></span><div><b>Morning drive</b><span>Your own vehicle, out as long as you like</span></div></li>
+        <li><span class="t">11:30</span><span class="r"><i></i></span><div><b>Brunch on the deck</b><span>Then a siesta, a swim or a book</span></div></li>
+        <li><span class="t">16:00</span><span class="r"><i></i></span><div><b>Walk with a Maasai guide</b><span>Tracks, plants and the small things</span></div></li>
+        <li><span class="t">18:30</span><span class="r"><i></i></span><div><b>Sundowners on the ridge</b><span>Gin, ice and the whole plain going gold</span></div></li>
+        <li><span class="t">20:00</span><span class="r"><i></i></span><div><b>Dinner under canvas</b><span>Lanterns, stories and hyenas in the dark</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEYS -->
+<section class="wrap sec">
+  <div class="sec__head">
+    <h2 class="h2">Journeys we <span>know by heart.</span></h2>
+    <p class="lede">Start from one of these and we'll shape it around you, or start from nothing and tell us what you'd love to see.</p>
+  </div>
+  <div class="journeys">
+    <div class="j"><div class="ph"><img src="https://images.pexels.com/photos/16168264/pexels-photo-16168264.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""><span class="pill">9 nights</span></div>
+      <div class="j__b"><h3>The Great Migration</h3><p>Two million animals and the river crossings, from a camp with eight tents.</p>
+        <ul class="route"><li><i></i>Nairobi</li><li><i></i>Masai Mara</li><li><i></i>Serengeti</li></ul>
+        <div class="j__inc"><span class="pill">Private vehicle</span><span class="pill">Balloon flight</span><span class="pill">Bush flights</span></div>
+        <div class="jc__row"><div>From, per person<b>£6,850</b></div><span class="btn btn--ink">See the journey</span></div></div></div>
+    <div class="j"><div class="ph"><img src="https://images.pexels.com/photos/10740862/pexels-photo-10740862.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""><span class="pill">10 nights</span></div>
+      <div class="j__b"><h3>Delta &amp; Falls</h3><p>Mokoro through the Okavango, elephants on the Chobe, then the Falls.</p>
+        <ul class="route"><li><i></i>Maun</li><li><i></i>Okavango</li><li><i></i>Chobe</li><li><i></i>Vic Falls</li></ul>
+        <div class="j__inc"><span class="pill">Mokoro trips</span><span class="pill">River cruise</span><span class="pill">Falls tour</span></div>
+        <div class="jc__row"><div>From, per person<b>£7,900</b></div><span class="btn btn--ink">See the journey</span></div></div></div>
+    <div class="j"><div class="ph"><img src="https://images.pexels.com/photos/5859092/pexels-photo-5859092.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""><span class="pill">12 nights</span></div>
+      <div class="j__b"><h3>Bush &amp; Beach</h3><p>A week of big game in the Serengeti, then five days of sea and sand.</p>
+        <ul class="route"><li><i></i>Arusha</li><li><i></i>Serengeti</li><li><i></i>Zanzibar</li></ul>
+        <div class="j__inc"><span class="pill">Walking safari</span><span class="pill">Dhow sunset</span><span class="pill">Spice tour</span></div>
+        <div class="jc__row"><div>From, per person<b>£8,400</b></div><span class="btn btn--ink">See the journey</span></div></div></div>
+  </div>
+
+  <div class="when">
+    <div class="when__top">
+      <div><h3>When to go</h3><p>Pick a month to see where's at its best.</p></div>
+      <div class="months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span class="on">Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+    </div>
+    <div class="season">
+      <div class="r head"><span></span><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span class="now">J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span><span></span></div>
+      <div class="r"><b>Masai Mara<small>Kenya</small></b><i class="ok"></i><i class="ok"></i><i></i><i></i><i></i><i class="ok"></i><i class="g now"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="ok"></i><i class="ok"></i><span class="v pill pill--ochre">Best in July</span></div>
+      <div class="r"><b>Serengeti<small>Tanzania</small></b><i class="g"></i><i class="g"></i><i class="g"></i><i></i><i></i><i class="ok"></i><i class="ok now"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="g"></i><span class="v pill">Good</span></div>
+      <div class="r"><b>Okavango &amp; Chobe<small>Botswana</small></b><i></i><i></i><i></i><i class="ok"></i><i class="ok"></i><i class="g"></i><i class="g now"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="ok"></i><i></i><span class="v pill pill--ochre">Best in July</span></div>
+      <div class="r"><b>Namib &amp; Sossusvlei<small>Namibia</small></b><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="g"></i><i class="g"></i><i class="g now"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="ok"></i><i class="ok"></i><span class="v pill pill--ochre">Best in July</span></div>
+      <div class="r"><b>Zanzibar<small>Islands</small></b><i class="g"></i><i class="g"></i><i class="ok"></i><i></i><i></i><i class="g"></i><i class="g now"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="ok"></i><i class="g"></i><span class="v pill pill--ochre">Best in July</span></div>
+    </div>
+    <div class="legend"><span><i class="g"></i>Best</span><span><i class="ok"></i>Good</span><span><i></i>Quiet or wet</span></div>
+  </div>
+</section>
+
+<!-- DETAILS -->
+<section class="wrap sec">
+  <div class="sec__head">
+    <h2 class="h2">Every detail, <span>already handled.</span></h2>
+    <p class="lede">Small camps with big hearts, guides who grew up on the land, and someone on call the whole time you're away.</p>
+  </div>
+  <div class="bento">
+    <div class="bx b1"><img src="https://images.pexels.com/photos/17831034/pexels-photo-17831034.jpeg?auto=compress&cs=tinysrgb&w=1400" alt=""><div class="cap"><b>Camps with eight tents, not eighty</b><span>Entumoto, Mara Siana conservancy</span></div></div>
+    <div class="bx b2"><img src="https://images.pexels.com/photos/29865515/pexels-photo-29865515.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="" style="object-position:50% 70%"><div class="cap"><b>Dawn balloon over the Serengeti</b><span>Included on the Great Migration</span></div></div>
+    <div class="bx b3"><img src="https://images.pexels.com/photos/7839578/pexels-photo-7839578.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="" style="object-position:50% 30%"><div class="cap"><b>Guides who grew up here</b><span>Every one with 10+ years in the bush</span></div></div>
+    <div class="bx b4"><b>24/7</b><p>Someone on the phone, the whole trip<small>Our Nairobi and Maun offices never close while you're away.</small></p></div>
+    <div class="bx b5"><img src="https://images.pexels.com/photos/4989546/pexels-photo-4989546.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""><div class="cap"><b>Dinner under canvas</b><span>Lanterns, wine and stories</span></div></div>
+    <div class="bx b6"><h3>Always included</h3><ul><li><svg><use href="#check"/></svg>Your own vehicle and guide</li><li><svg><use href="#check"/></svg>All bush flights and transfers</li><li><svg><use href="#check"/></svg>Park fees and drinks</li><li><svg><use href="#check"/></svg>Full financial protection</li></ul></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="wrap sec">
+  <div class="sec__head"><h2 class="h2">Back home, <span>still talking about it.</span></h2></div>
+  <div class="reviews">
+    <div class="score"><b>4.9</b><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span><p>"Amara thought of things we didn't know we needed."<small>From 1,240 guest reviews</small></p></div>
+    <div class="rev"><div class="ph"><img src="https://images.pexels.com/photos/8631628/pexels-photo-8631628.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" style="object-position:50% 30%"></div><blockquote>"We saw a leopard on the first morning and a river crossing on the third. The camp knew our names before we landed."</blockquote><cite><span><b>Helen &amp; Mark</b> · Edinburgh</span><span class="pill">Great Migration</span></cite></div>
+    <div class="rev"><div class="ph"><img src="https://images.pexels.com/photos/21906852/pexels-photo-21906852.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" style="object-position:50% 25%"></div><blockquote>"Our fortieth anniversary. Dinner in the delta under more stars than I knew existed. We're already planning the next one."</blockquote><cite><span><b>Rosa &amp; Luis</b> · Madrid</span><span class="pill">Delta &amp; Falls</span></cite></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="wrap sec faq">
+  <div><h2 class="h2">Good to know <span>before you go.</span></h2><p class="lede">Anything else, ask your travel designer. They'll have been there.</p></div>
+  <div>
+    <div class="qa open"><h4>How far ahead should we book?<i><svg><use href="#minus"/></svg></i></h4><p>For July to October in the Mara or Botswana, nine to twelve months. Small camps fill fast. Outside peak season, three months is usually plenty.</p></div>
+    <div class="qa"><h4>Is it safe to travel with children?<i><svg><use href="#plus"/></svg></i></h4></div>
+    <div class="qa"><h4>What's included in the price?<i><svg><use href="#plus"/></svg></i></h4></div>
+    <div class="qa"><h4>Do we need vaccinations or visas?<i><svg><use href="#plus"/></svg></i></h4></div>
+    <div class="qa"><h4>Can you arrange flights from the UK?<i><svg><use href="#plus"/></svg></i></h4></div>
+  </div>
+</section>
+
+<!-- TALK TO US -->
+<section class="full talk">
+  <img src="https://images.pexels.com/photos/2677843/pexels-photo-2677843.jpeg?auto=compress&cs=tinysrgb&w=2400" alt="">
+  <div class="wrap talk__in">
+    <div>
+      <h2>Talk to someone <span>who's been.</span></h2>
+      <p class="lede">Tell us when you'd like to go and what you'd love to see. Your travel designer will call within a day with ideas, not a sales pitch.</p>
+      <div class="designer"><span class="av"><img src="https://images.pexels.com/photos/34786869/pexels-photo-34786869.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop" alt=""></span><div><b>Amara Wanjiru</b><span>31 seasons in the Mara</span></div></div>
+    </div>
+    <div class="jc form">
+      <h3>Plan my safari</h3>
+      <p>Free, with no obligation.</p>
+      <div class="f">
+        <div>Your name</div>
+        <div>Email</div>
+        <div class="two"><div>July 2027<svg><use href="#chev"/></svg></div><div>2 travellers<svg><use href="#chev"/></svg></div></div>
+        <div>Masai Mara, Serengeti<svg><use href="#chev"/></svg></div>
+      </div>
+      <span class="btn btn--ochre">Send to Amara <svg><use href="#arrow"/></svg></span>
+      <small>We'll call within one working day.</small>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div><div class="logo"><svg><use href="#mark"/></svg>duma</div><p>Private safaris in East and Southern Africa since 2008. Duma is a concept brand made for this page.</p></div>
+      <div><h4>Destinations</h4><ul><li>Kenya</li><li>Tanzania</li><li>Botswana</li><li>Namibia</li><li>Zanzibar</li></ul></div>
+      <div><h4>Plan</h4><ul><li>Journeys</li><li>When to go</li><li>Camps</li><li>Questions</li></ul></div>
+      <div><h4>Duma</h4><ul><li>About</li><li>Conservation</li><li>Contact</li></ul></div>
+      <div><h4>Field notes</h4><p style="margin-top:12px">One letter a month from the bush.</p><div class="news"><span>you@email.com</span><b>Sign up</b></div></div>
+    </div>
+    <div class="legal"><span>© 2026 Duma Safaris Ltd. A design concept.</span><span>Privacy · Terms · Financial protection</span></div>
+  </div>
+  <div class="word"><span>duma</span></div>
+</footer>
+</body>
+</html>
